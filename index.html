@@ -648,12 +648,12 @@
         .pickup-notice { background: #EEF7EE; border: 1.5px solid #A5D6A7; border-radius: 8px; padding: 18px 20px; margin-bottom: 20px; font-size: 0.95rem; color: #2E7D32; line-height: 1.7; }
         .pickup-line-btn { display: inline-flex; align-items: center; gap: 7px; background: #06C755; color: white; border-radius: 50px; padding: 10px 22px; font-size: 0.92rem; font-weight: 700; text-decoration: none; margin-top: 12px; transition: background 0.2s; }
         .pickup-line-btn:hover { background: #05b34b; }
-        .channel-section { padding: 40px 20px; max-width: 1000px; margin: 0 auto; }
+        .channel-section { padding: 40px 20px; max-width: 1100px; margin: 0 auto; }
         .channel-head { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; color: var(--brown-dark); }
         .channel-head::before, .channel-head::after { content: ''; flex: 1; height: 1px; background: var(--border); }
         .channel-head h2 { display: flex; align-items: center; gap: 10px; font-size: 1.6rem; font-weight: 900; letter-spacing: 4px; margin: 0; }
         .channel-head svg { width: 34px; height: 34px; }
-        .channel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 0 auto; }
+        .channel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 0 auto; }
         .channel-card { background: white; border-radius: 16px; padding: 22px 18px 18px; box-shadow: 0 4px 18px rgba(90,60,20,0.08); display: flex; flex-direction: column; gap: 12px; transition: box-shadow 0.2s; }
         .channel-card:hover { box-shadow: 0 6px 24px rgba(90,60,20,0.14); }
         .channel-wrapper { position: relative; overflow: hidden; }
@@ -695,6 +695,13 @@
         .channel-fee em { font-style: normal; font-size: 1.35rem; font-weight: 900; }
         .fee-family { color: #00933B; }
         .fee-seven { color: #E3141C; }
+        .fee-home { color: var(--brown-dark); }
+        .channel-fee:has(.fee-cod) { flex-wrap: wrap; row-gap: 2px; }
+        .fee-cod { flex-basis: 100%; text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+        .logo-stack img { max-height: 40px; }
+        .logo-stack img + img { margin-top: 10px; }
+        .link-primary-home { background: var(--brown-dark); }
+        .link-primary-home:hover { background: #4A2E17; }
         .channel-link { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 20px; border-radius: 10px; color: white; font-size: 1.3rem; font-weight: 700; letter-spacing: 4px; text-decoration: none; transition: background 0.2s; }
         .channel-link svg { width: 28px; height: 28px; flex: none; }
         .channel-link .sep { display: none; }
@@ -1185,8 +1192,23 @@
 
 <!-- 其它購買方式 -->
 <div class="channel-section">
-    <div class="channel-head"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>超商取貨付款</h2></div>
+    <div class="channel-head"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>運費與取貨方式</h2></div>
     <div class="channel-grid">
+        <div class="channel-card channel-wrapper">
+            <div class="channel-overlay">
+                <div class="free-title">🚚 免運優惠</div>
+                <div class="free-row"><span class="free-cat">❄️ 冷凍商品</span><span class="free-rule">滿 <b>NT$<span data-ship="home.free">3,500</span></b> 免運</span><span class="free-note">未滿運費 NT$<span data-ship="home.fee">250</span></span></div>
+                <div class="free-coupon">💵 選貨到付款加收代收費 NT$<span data-ship="home.cod">30</span></div>
+            </div>
+            <div class="channel-top">
+                <div class="channel-logo logo-stack"><img src="logo-tcat.png" alt="黑貓宅急便"><img src="logo-pelican.png" alt="宅配通"></div>
+                <div class="channel-sub"><strong>冷凍宅配</strong><br>1-2 天到貨</div>
+            </div>
+            <div class="channel-fee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>宅配運費 <em class="fee-home">NT$<span data-ship="home.fee">250</span></em><span class="fee-cod">選貨到付款另加 $<span data-ship="home.cod">30</span></span></div>
+            <div class="channel-links">
+                <a class="channel-link link-primary-home" href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/><path d="M9 11h9"/></svg><span class="sep"></span>官網購買<span class="go">›</span></a>
+            </div>
+        </div>
         <div class="channel-card channel-wrapper">
             <div class="channel-overlay">
                 <div class="free-title">🚚 免運優惠</div>
