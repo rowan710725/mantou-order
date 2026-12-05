@@ -182,7 +182,7 @@
       "when": "客人說要星期天（週日、禮拜天）去門市自取或買，或問星期天有沒有開"
     },
     {
-      "auto": false,
+      "auto": true,
       "enabled": true,
       "fixed": false,
       "id": "keep",
@@ -192,7 +192,7 @@
       "when": "問保存方式、能放多久、冷凍冷藏"
     },
     {
-      "auto": false,
+      "auto": true,
       "enabled": true,
       "fixed": false,
       "id": "heat_pot",
@@ -204,7 +204,7 @@
       "when": "問怎麼加熱、怎麼吃、電鍋怎麼蒸（沒指定微波）"
     },
     {
-      "auto": false,
+      "auto": true,
       "enabled": true,
       "fixed": false,
       "id": "heat_mw",
@@ -236,7 +236,7 @@
       "when": "問要怎麼訂購、怎麼下單、哪裡買"
     },
     {
-      "auto": false,
+      "auto": true,
       "enabled": true,
       "fixed": false,
       "id": "howto_site",
@@ -246,17 +246,17 @@
       "when": "問官網網址、網站在哪、有沒有網站"
     },
     {
-      "auto": false,
+      "auto": true,
       "enabled": true,
       "fixed": false,
       "id": "howto_line",
       "images": [],
       "name": "📝 LINE 下單",
-      "text": "📝 在 LINE 下單，請留言：\n・品項＋數量\n・姓名、電話\n・宅配地址／超商門市／自取日期\n收到後會盡快回覆確認🙏",
+      "text": "📝 在 LINE 下單，請留言：\n・品項＋數量\n・姓名\n・電話\n・宅配地址／超商門市／自取日期\n收到後會盡快回覆確認🙏",
       "when": "問 LINE 怎麼下單、要留什麼資料"
     },
     {
-      "auto": false,
+      "auto": true,
       "enabled": true,
       "fixed": false,
       "id": "f031a6e",
@@ -266,7 +266,7 @@
       "when": "問每種口味包什麼、內餡、裡面有什麼料、有哪些餡料"
     },
     {
-      "auto": false,
+      "auto": true,
       "enabled": true,
       "fixed": false,
       "id": "mark",
@@ -676,6 +676,6 @@
       "when": "問有沒有提袋、袋子"
     }
   ],
-  "updated": "2026/12/05 13:51",
+  "updated": "2026/12/05 14:06",
   "version": 1
 }
