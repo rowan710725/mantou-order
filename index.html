@@ -961,17 +961,17 @@
 
 <!-- Products -->
 <div class="section" id="products" style="max-width:1100px">
-    <div class="tab-head" id="tabHot">
+    <div class="tab-head" id="tabHot" style="display:none">
         <h2 class="leaf-title">人氣熱銷</h2>
         <button class="tab-switch" onclick="showTab('all')">所有商品 →</button>
     </div>
-    <div class="tab-head" id="tabAll" style="display:none">
+    <div class="tab-head" id="tabAll">
         <button class="tab-switch left" onclick="showTab('hot')">← 人氣熱銷</button>
         <h2 class="leaf-title">所有商品</h2>
     </div>
-    <p class="leaf-sub" id="tabSub">真材實料・手工製作・營養美味</p>
-    <div class="shop-grid" id="hotGrid"></div>
-    <div class="shop-grid" id="productGrid" style="display:none"></div>
+    <p class="leaf-sub" id="tabSub">官網優惠價・每包 5 顆入（客製迷你 10 顆）</p>
+    <div class="shop-grid" id="hotGrid" style="display:none"></div>
+    <div class="shop-grid" id="productGrid"></div>
 </div>
 <div id="hot"></div>
 
@@ -1770,7 +1770,7 @@ function shopCard(p) {
         </div>
     </div>`;
 }
-let currentTab = 'hot';
+let currentTab = 'all';
 renderProducts = function () {
     // 同一張卡片只渲染在目前顯示的分頁，避免 id 重複
     const hot = PRODUCTS.filter(p => HOT_RANK[p.id]).sort((a, b) => HOT_RANK[a.id] - HOT_RANK[b.id]);
