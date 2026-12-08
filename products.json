@@ -620,5 +620,18 @@
       "ingredients": "乳酪原絲（台灣分裝）。",
       "allergens": "本產品含有牛奶。"
     }
+  },
+  {
+    "id": "p31",
+    "name": "帕馬森堅果饅頭",
+    "code": "PMJ",
+    "desc": "內含六種堅果、葡萄乾、帕馬森乳酪",
+    "variant1_name": "原味",
+    "variant1_price": 300,
+    "variant2_name": "無糖４包組",
+    "variant2_price": 1200,
+    "img": "p31_6eb8a0.jpeg",
+    "active": true,
+    "ori": 325
   }
 ]
