@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """依 products.json／shipping.json／store_info.json／seo/faq.json 產生給 Google 與 AI 看的資料：
   - index.html 裡 SEO-JSONLD 區塊（店家、商品、常見問題的結構化資料）
-  - index.html 與 faq.html 裡 SEO-FAQ 區塊（看得到的「常見問題」）
+  - faq.html 裡 SEO-FAQ 區塊（看得到的「常見問題」）與 FAQPage 結構化資料
   - llms.txt（給 AI 看的店家介紹）
   - sitemap.xml
 彙整後台改商品／價格／運費後，GitHub Actions 會自動重跑這支（.github/workflows/seo.yml）。
@@ -127,16 +127,18 @@ def main():
         if p.get("detail", {}).get("spec"):
             item["size"] = p["detail"]["spec"]
         graph.append(item)
-    graph.append({"@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in faq]})
     jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1).replace("</", "<\\/")
+    # 常見問題的結構化資料放在看得到問答的 faq.html（首頁 12-15 起不顯示問答）
+    faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "url": SITE + "faq", "mainEntity": [
+        {"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in faq]},
+        ensure_ascii=False, indent=1).replace("</", "<\\/")
 
-    # ── 首頁常見問題（看得到的） ──
+    # ── 常見問題頁（看得到的） ──
     faq_html = "\n".join(
         f'        <details class="faq-item"><summary>{html.escape(x["q"])}</summary><p>{html.escape(x["a"])}</p></details>' for x in faq)
 
-    blocks = {"index.html": (("SEO-JSONLD", f'<script type="application/ld+json">\n{jsonld}\n</script>'), ("SEO-FAQ", faq_html)),
-              "faq.html": (("SEO-FAQ", faq_html),)}
+    blocks = {"index.html": (("SEO-JSONLD", f'<script type="application/ld+json">\n{jsonld}\n</script>'),),
+              "faq.html": (("SEO-JSONLD", f'<script type="application/ld+json">\n{faq_ld}\n</script>'), ("SEO-FAQ", faq_html))}
     for page, parts in blocks.items():
         path = os.path.join(ROOT, page)
         with open(path, encoding="utf-8") as f:
