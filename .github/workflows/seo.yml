@@ -1,0 +1,23 @@
+# 彙整後台改了商品、價格、運費、門市資訊或常見問題後，自動更新首頁結構化資料、常見問題、llms.txt、sitemap.xml
+name: 更新 SEO 資料
+on:
+  push:
+    branches: [main]
+    paths: [products.json, shipping.json, store_info.json, media_content.json, seo/**]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: seo
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 seo/build_seo.py
+      - run: |
+          git diff --quiet -- index.html llms.txt sitemap.xml && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add index.html llms.txt sitemap.xml
+          git commit -m "自動更新 SEO 資料（商品／運費／常見問題）"
+          git pull --rebase && git push
