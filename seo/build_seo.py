@@ -99,7 +99,9 @@ def main():
         "address": store["address"], "hours": hours_text,
         "media_list": "、".join(media_names[:8]),
     }
-    faq = [{"q": x["q"], "a": x["a"].format(**fill)} for x in faq_src]
+    faq = [{"q": x["q"], "a": x["a"].format(**fill), "show": x.get("show")} for x in faq_src]
+    lists = {"breads": [p["name"] for p in breads], "sugarfree": [p["name"] for p in sugarfree],
+             "snacks": list(dict.fromkeys(re.sub(r"\s*[（(].*?[)）]$", "", p["name"]) for p in snacks)), "hours": [h.replace("　", " ") for h in store["hours"]]}
 
     # ── 結構化資料 ──
     store_id = SITE + "#store"
@@ -134,8 +136,38 @@ def main():
         ensure_ascii=False, indent=1).replace("</", "<\\/")
 
     # ── 常見問題頁（看得到的） ──
+    def inline(t):
+        """填入變數、跳脫，再把 [文字](網址) 變成連結"""
+        t = html.escape(t.format(**fill))
+        return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}"'
+                      + (' target="_blank" rel="noopener"' if m.group(2).startswith("http") else "") + f'>{m.group(1)}</a>', t)
+
+    def items(v):
+        return lists[v] if isinstance(v, str) else v
+
+    def show_html(blocks):
+        out = []
+        for b in blocks:
+            if "h" in b:
+                out.append(f'<h3>{inline(b["h"])}</h3>')
+            if "p" in b:
+                out.append(f'<p>{inline(b["p"])}</p>')
+            for tag in ("ul", "ol"):
+                if tag in b:
+                    out.append(f'<{tag}>' + "".join(f"<li>{inline(i)}</li>" for i in items(b[tag])) + f'</{tag}>')
+            if "tags" in b:
+                out.append('<div class="fq-tags">' + "".join(f"<span>{html.escape(i)}</span>" for i in items(b["tags"])) + "</div>")
+            if "table" in b:
+                head, *rows = b["table"]
+                out.append('<table><tr>' + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr>"
+                           + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows) + "</table>")
+            if "note" in b:
+                out.append(f'<p class="fq-note">{inline(b["note"])}</p>')
+        return "".join(out)
+
     faq_html = "\n".join(
-        f'        <details class="faq-item"><summary>{html.escape(x["q"])}</summary><p>{html.escape(x["a"])}</p></details>' for x in faq)
+        f'        <details class="faq-item"><summary>{html.escape(x["q"])}</summary><div class="fq-a">'
+        + (show_html(x["show"]) if x["show"] else f'<p>{html.escape(x["a"])}</p>') + '</div></details>' for x in faq)
 
     blocks = {"index.html": (("SEO-JSONLD", f'<script type="application/ld+json">\n{jsonld}\n</script>'),),
               "faq.html": (("SEO-JSONLD", f'<script type="application/ld+json">\n{faq_ld}\n</script>'), ("SEO-FAQ", faq_html))}
