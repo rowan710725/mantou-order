@@ -15,9 +15,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 seo/build_seo.py
       - run: |
-          git diff --quiet -- index.html llms.txt sitemap.xml && exit 0
+          git diff --quiet -- index.html faq.html llms.txt sitemap.xml && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add index.html llms.txt sitemap.xml
+          git add index.html faq.html llms.txt sitemap.xml
           git commit -m "自動更新 SEO 資料（商品／運費／常見問題）"
           git pull --rebase && git push

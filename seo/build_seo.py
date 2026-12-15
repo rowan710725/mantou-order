@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """依 products.json／shipping.json／store_info.json／seo/faq.json 產生給 Google 與 AI 看的資料：
   - index.html 裡 SEO-JSONLD 區塊（店家、商品、常見問題的結構化資料）
-  - index.html 裡 SEO-FAQ 區塊（首頁「常見問題」）
+  - index.html 與 faq.html 裡 SEO-FAQ 區塊（看得到的「常見問題」）
   - llms.txt（給 AI 看的店家介紹）
   - sitemap.xml
 彙整後台改商品／價格／運費後，GitHub Actions 會自動重跑這支（.github/workflows/seo.yml）。
@@ -135,17 +135,20 @@ def main():
     faq_html = "\n".join(
         f'        <details class="faq-item"><summary>{html.escape(x["q"])}</summary><p>{html.escape(x["a"])}</p></details>' for x in faq)
 
-    idx_path = os.path.join(ROOT, "index.html")
-    with open(idx_path, encoding="utf-8") as f:
-        idx = f.read()
-    new = idx
-    for tag, body in (("SEO-JSONLD", f'<script type="application/ld+json">\n{jsonld}\n</script>'), ("SEO-FAQ", faq_html)):
-        pat = re.compile(rf"(<!-- {tag}-START[^>]*-->\n).*?(\n\s*<!-- {tag}-END -->)", re.S)
-        assert len(pat.findall(new)) == 1, f"index.html 找不到 {tag} 區塊"
-        new = pat.sub(lambda m: m.group(1) + body + m.group(2), new)
-    if new != idx:
-        with open(idx_path, "w", encoding="utf-8") as f:
-            f.write(new)
+    blocks = {"index.html": (("SEO-JSONLD", f'<script type="application/ld+json">\n{jsonld}\n</script>'), ("SEO-FAQ", faq_html)),
+              "faq.html": (("SEO-FAQ", faq_html),)}
+    for page, parts in blocks.items():
+        path = os.path.join(ROOT, page)
+        with open(path, encoding="utf-8") as f:
+            old = f.read()
+        new = old
+        for tag, body in parts:
+            pat = re.compile(rf"(<!-- {tag}-START[^>]*-->\n).*?(\n\s*<!-- {tag}-END -->)", re.S)
+            assert len(pat.findall(new)) == 1, f"{page} 找不到 {tag} 區塊"
+            new = pat.sub(lambda m: m.group(1) + body + m.group(2), new)
+        if new != old:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new)
 
     # ── llms.txt ──
     L = [f"# {NAME}", "", f"> {DESC}", "",
@@ -157,6 +160,7 @@ def main():
          f"- 官方 LINE：{LINE_ID}",
          f"- Facebook：{FB}",
          f"- 媒體報導：{SITE}media",
+         f"- 常見問題：{SITE}faq",
          "- 檢驗：無添加防腐劑，台北市衛生局檢驗合格；SGS 檢驗不含塑化劑、不含毒澱粉",
          f"- 電視與新聞採訪：{'、'.join(media_names)}",
          f"- 報章雜誌報導：{'、'.join(press_names)}" if press_names else "",
@@ -183,7 +187,7 @@ def main():
         f.write("\n".join(L))
 
     # ── sitemap.xml ──
-    urls = [(SITE, "1.0"), (SITE + "media", "0.5")]
+    urls = [(SITE, "1.0"), (SITE + "faq", "0.6"), (SITE + "media", "0.5")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>" for u, pr in urls]
     sm += ["</urlset>", ""]
