@@ -880,8 +880,11 @@
         .topnav .nav-cart svg { width: 36px; height: 36px; }
         .topnav .nav-cart .cart-badge { top: 3px; right: 2px; }
         @media (max-width: 760px) {
-            .topnav .nav-links { gap: 0; }
-            .topnav .nav-links a { font-size: 1rem; letter-spacing: 0; }
+            /* 12-17 手機選單字太擠 → 一排左右滑，右邊淡出提示還有 */
+            .topnav .nav-links { justify-content: flex-start; overflow-x: auto; gap: 26px; padding: 6px 14px; margin: 6px -14px 0; width: calc(100% + 28px);
+                scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+            .topnav .nav-links::-webkit-scrollbar { display: none; }
+            .topnav .nav-links a { flex: none; font-size: 1rem; letter-spacing: 0; }
             .topnav .nav-icons { gap: 0; }
             .topnav .nav-icon { width: 38px; height: 40px; }
             .topnav .nav-icon svg { width: 25px; height: 25px; }
