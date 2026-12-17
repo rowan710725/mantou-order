@@ -1567,7 +1567,12 @@
             [id^="variants-"] { flex-direction: column; gap: 6px !important; }
             .variant-btn { flex: none; width: 100%; min-height: 36px; padding: 8px 4px; font-size: 0.85rem; white-space: nowrap; }
             .price-now { font-size: 1.15rem; }
-            .channel-grid { grid-template-columns: 1fr; }
+            /* 12-17 手機：三張運費卡片改一排左右滑（露出下一張的邊提示可以滑），商品比較快出現 */
+            .channel-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; overflow-x: auto;
+                scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 0 -20px; padding: 4px 20px 16px; scroll-padding: 0 20px; scrollbar-width: none; }
+            .channel-grid::-webkit-scrollbar { display: none; }
+            .channel-grid .channel-card { scroll-snap-align: start; }
+            .channel-section { padding-top: 28px; padding-bottom: 12px; }
             .channel-head h2 { font-size: 1.3rem; letter-spacing: 2px; }
             .logo-family { font-size: 2.1rem; }
             .logo-seven { font-size: 2.2rem; }
@@ -1746,6 +1751,60 @@
     <div class="media-btn-wrap">
         <a class="media-btn" href="media.html">📰 媒體報導 <span class="media-btn-arrow">→</span></a>
         <button class="media-btn" type="button" onclick="openQuery()">🔍 訂單查詢 <span class="media-btn-arrow">→</span></button>
+    </div>
+</div>
+
+<!-- 其它購買方式 -->
+<div class="channel-section">
+    <div class="channel-head"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>運費與取貨方式</h2></div>
+    <div class="channel-grid">
+        <div class="channel-card channel-wrapper">
+            <div class="channel-overlay">
+                <div class="free-title">🚚 免運優惠</div>
+                <div class="free-row"><span class="free-cat">❄️ 冷凍商品</span><span class="free-rule">滿 <b>NT$<span data-ship="home.free">3,500</span></b> 免運</span><span class="free-note">未滿運費 NT$<span data-ship="home.fee">250</span></span></div>
+                <div class="free-coupon">💵 選貨到付款加收代收費 NT$<span data-ship="home.cod">30</span></div>
+            </div>
+            <div class="channel-top">
+                <div class="channel-logo logo-stack"><img src="logo-tcat.png" alt="黑貓宅急便"><img src="logo-pelican.png" alt="宅配通"></div>
+                <div class="channel-sub"><strong>冷凍宅配</strong><br>1-2 天到貨</div>
+            </div>
+            <div class="channel-fee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>宅配運費 <em class="fee-home">NT$<span data-ship="home.fee">250</span></em><span class="fee-cod">選貨到付款另加 $<span data-ship="home.cod">30</span></span></div>
+            <div class="channel-links">
+                <a class="channel-link link-primary-home" href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/><path d="M9 11h9"/></svg><span class="sep"></span>官網購買<span class="go">›</span></a>
+            </div>
+        </div>
+        <div class="channel-card channel-wrapper">
+            <div class="channel-overlay">
+                <div class="free-title">🚚 免運優惠</div>
+                <div class="free-row"><span class="free-cat">❄️ 冷凍商品</span><span class="free-rule">滿 <b>NT$<span data-ship="hmp.free">2,500</span></b> 免運</span><span class="free-note">未滿運費 NT$<span data-ship="hmp.fee">99</span></span></div>
+                <div class="free-row"><span class="free-cat">☀️ 常溫商品</span><span class="free-rule">滿 <b>NT$<span data-ship="ambient.free">1,500</span></b> 免運</span><span class="free-note">未滿運費 NT$<span data-ship="ambient.fee">38</span></span></div>
+                <div class="free-coupon">🎁 近期好賣＋結帳區有免運券可領取</div>
+            </div>
+            <div class="channel-top">
+                <div class="channel-logo"><img src="logo-hmp.png" alt="好賣＋"></div>
+                <div class="channel-sub"><strong>全家取貨</strong><br>3-4 天到貨</div>
+            </div>
+            <div class="channel-fee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M5 12v8h14v-8M10 20v-5h4v5"/></svg>店到店運費 <em class="fee-family">NT$<span data-ship="hmp.fee">99</span></em></div>
+            <div class="channel-links">
+                <a class="channel-link link-primary-family" href="https://famistore.famiport.com.tw/users/240902" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/><path d="M9 11h9"/></svg><span class="sep"></span>購買<span class="go">›</span></a>
+            </div>
+        </div>
+        <div class="channel-card channel-wrapper">
+            <div class="channel-overlay">
+                <div class="free-title">🚚 免運優惠</div>
+                <div class="free-row"><span class="free-cat">❄️ 冷凍商品</span><span class="free-rule">滿 <b>NT$<span data-ship="myship.free">3,000</span></b> 免運</span><span class="free-note">未滿運費 NT$<span data-ship="myship.fee">129</span></span></div>
+                <div class="free-row"><span class="free-cat">☀️ 常溫商品</span><span class="free-rule">滿 <b>NT$<span data-ship="ambient.free">1,500</span></b> 免運</span><span class="free-note">未滿運費 NT$<span data-ship="ambient.fee">38</span></span></div>
+                <div class="free-coupon">🎁 免運券可在賣貨便平台自動折抵</div>
+            </div>
+            <div class="channel-top">
+                <div class="channel-logo"><img src="logo-myship.png" alt="7-ELEVEN 賣貨便"></div>
+                <div class="channel-sub"><strong>7-11 取貨</strong><br>3-4 天到貨</div>
+            </div>
+            <div class="channel-fee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M5 12v8h14v-8M10 20v-5h4v5"/></svg>店到店運費 <em class="fee-seven">NT$<span data-ship="myship.fee">129</span></em></div>
+            <div class="channel-links">
+                <a class="channel-link link-primary-seven" href="https://myship.7-11.com.tw/general/detail/GM2304147275126" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/><path d="M9 11h9"/></svg><span class="sep"></span>購買<span class="go">›</span></a>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -1987,60 +2046,6 @@
         <div id="queryResult" style="margin-top:24px;"></div>
     </div>
 </div>
-</div>
-
-<!-- 其它購買方式 -->
-<div class="channel-section">
-    <div class="channel-head"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>運費與取貨方式</h2></div>
-    <div class="channel-grid">
-        <div class="channel-card channel-wrapper">
-            <div class="channel-overlay">
-                <div class="free-title">🚚 免運優惠</div>
-                <div class="free-row"><span class="free-cat">❄️ 冷凍商品</span><span class="free-rule">滿 <b>NT$<span data-ship="home.free">3,500</span></b> 免運</span><span class="free-note">未滿運費 NT$<span data-ship="home.fee">250</span></span></div>
-                <div class="free-coupon">💵 選貨到付款加收代收費 NT$<span data-ship="home.cod">30</span></div>
-            </div>
-            <div class="channel-top">
-                <div class="channel-logo logo-stack"><img src="logo-tcat.png" alt="黑貓宅急便"><img src="logo-pelican.png" alt="宅配通"></div>
-                <div class="channel-sub"><strong>冷凍宅配</strong><br>1-2 天到貨</div>
-            </div>
-            <div class="channel-fee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>宅配運費 <em class="fee-home">NT$<span data-ship="home.fee">250</span></em><span class="fee-cod">選貨到付款另加 $<span data-ship="home.cod">30</span></span></div>
-            <div class="channel-links">
-                <a class="channel-link link-primary-home" href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/><path d="M9 11h9"/></svg><span class="sep"></span>官網購買<span class="go">›</span></a>
-            </div>
-        </div>
-        <div class="channel-card channel-wrapper">
-            <div class="channel-overlay">
-                <div class="free-title">🚚 免運優惠</div>
-                <div class="free-row"><span class="free-cat">❄️ 冷凍商品</span><span class="free-rule">滿 <b>NT$<span data-ship="hmp.free">2,500</span></b> 免運</span><span class="free-note">未滿運費 NT$<span data-ship="hmp.fee">99</span></span></div>
-                <div class="free-row"><span class="free-cat">☀️ 常溫商品</span><span class="free-rule">滿 <b>NT$<span data-ship="ambient.free">1,500</span></b> 免運</span><span class="free-note">未滿運費 NT$<span data-ship="ambient.fee">38</span></span></div>
-                <div class="free-coupon">🎁 近期好賣＋結帳區有免運券可領取</div>
-            </div>
-            <div class="channel-top">
-                <div class="channel-logo"><img src="logo-hmp.png" alt="好賣＋"></div>
-                <div class="channel-sub"><strong>全家取貨</strong><br>3-4 天到貨</div>
-            </div>
-            <div class="channel-fee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M5 12v8h14v-8M10 20v-5h4v5"/></svg>店到店運費 <em class="fee-family">NT$<span data-ship="hmp.fee">99</span></em></div>
-            <div class="channel-links">
-                <a class="channel-link link-primary-family" href="https://famistore.famiport.com.tw/users/240902" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/><path d="M9 11h9"/></svg><span class="sep"></span>購買<span class="go">›</span></a>
-            </div>
-        </div>
-        <div class="channel-card channel-wrapper">
-            <div class="channel-overlay">
-                <div class="free-title">🚚 免運優惠</div>
-                <div class="free-row"><span class="free-cat">❄️ 冷凍商品</span><span class="free-rule">滿 <b>NT$<span data-ship="myship.free">3,000</span></b> 免運</span><span class="free-note">未滿運費 NT$<span data-ship="myship.fee">129</span></span></div>
-                <div class="free-row"><span class="free-cat">☀️ 常溫商品</span><span class="free-rule">滿 <b>NT$<span data-ship="ambient.free">1,500</span></b> 免運</span><span class="free-note">未滿運費 NT$<span data-ship="ambient.fee">38</span></span></div>
-                <div class="free-coupon">🎁 免運券可在賣貨便平台自動折抵</div>
-            </div>
-            <div class="channel-top">
-                <div class="channel-logo"><img src="logo-myship.png" alt="7-ELEVEN 賣貨便"></div>
-                <div class="channel-sub"><strong>7-11 取貨</strong><br>3-4 天到貨</div>
-            </div>
-            <div class="channel-fee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M5 12v8h14v-8M10 20v-5h4v5"/></svg>店到店運費 <em class="fee-seven">NT$<span data-ship="myship.fee">129</span></em></div>
-            <div class="channel-links">
-                <a class="channel-link link-primary-seven" href="https://myship.7-11.com.tw/general/detail/GM2304147275126" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/><path d="M9 11h9"/></svg><span class="sep"></span>購買<span class="go">›</span></a>
-            </div>
-        </div>
-    </div>
 </div>
 
 <footer class="pd-keep">
