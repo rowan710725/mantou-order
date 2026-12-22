@@ -1,9 +1,9 @@
-# 彙整後台改了商品、價格、運費、門市資訊或常見問題後，自動更新首頁結構化資料、常見問題、llms.txt、sitemap.xml
+# 彙整後台改了商品、價格、運費、門市資訊或常見問題後，自動更新首頁結構化資料、常見問題、llms.txt、sitemap.xml、Excel 訂購單
 name: 更新 SEO 資料
 on:
   push:
     branches: [main]
-    paths: [products.json, shipping.json, store_info.json, media_content.json, seo/**]
+    paths: [products.json, shipping.json, store_info.json, media_content.json, seo/**, index.html]
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,10 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 seo/build_seo.py
+      - run: pip install openpyxl==3.1.5 && python3 seo/build_order_form.py
       - run: |
-          git diff --quiet -- index.html faq.html llms.txt sitemap.xml && exit 0
+          git add -N order-form.xlsx
+          git diff --quiet -- index.html faq.html llms.txt sitemap.xml order-form.xlsx && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add index.html faq.html llms.txt sitemap.xml
-          git commit -m "自動更新 SEO 資料（商品／運費／常見問題）"
+          git add index.html faq.html llms.txt sitemap.xml order-form.xlsx
+          git commit -m "自動更新 SEO 資料與訂購單（商品／運費／常見問題）"
           git pull --rebase && git push
