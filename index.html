@@ -1931,8 +1931,8 @@
         <div class="co-field"><label for="fName">姓名</label>
             <div class="co-input"><span class="co-in-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><input id="fName" type="text" placeholder="請輸入您的姓名"></div></div>
         <div class="co-field"><label for="fPhone">電話</label>
-            <div class="co-input"><span class="co-in-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><input id="fPhone" type="tel" placeholder="手機號碼，例：0912345678" maxlength="10"
-                   oninput="this.value=this.value.replace(/[^0-9]/g,''); document.getElementById('fPhoneError').textContent=validatePhone(this.value);"></div></div>
+            <div class="co-input"><span class="co-in-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><input id="fPhone" type="tel" placeholder="手機號碼，例：0912345678" maxlength="20"
+                   oninput="this.value=normPhone(this.value); document.getElementById('fPhoneError').textContent=validatePhone(this.value);"></div></div>
         <div id="fPhoneError" class="co-err"></div>
         <div class="co-field" id="addressGroup"><label for="fAddress">地址</label>
             <div class="co-input"><span class="co-in-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><input id="fAddress" type="text" placeholder="完整收件地址（含縣市區）"></div></div>
@@ -2035,8 +2035,8 @@
     <div>
         <div class="form-group">
             <label>手機號碼</label>
-            <input id="queryPhone" type="tel" maxlength="10" placeholder="09XXXXXXXX"
-                   oninput="this.value=this.value.replace(/[^0-9]/g,''); updateQueryBtn();"
+            <input id="queryPhone" type="tel" maxlength="20" placeholder="09XXXXXXXX"
+                   oninput="this.value=normPhone(this.value); updateQueryBtn();"
                    style="text-align:center;letter-spacing:2px;font-size:1.1rem;">
             <div id="queryPhoneError" style="color:#B8391C;font-size:0.85rem;margin-top:6px;min-height:20px;"></div>
         </div>
@@ -2093,6 +2093,12 @@
 // ── 工具函數 ──────────────────────────────────────────────────────────────────
 
 /** 驗證台灣手機號碼，回傳錯誤訊息或空字串 */
+/** 手機號碼整理：全形轉半形、去掉 - 空白等符號、+886 改 0，最多 10 碼 */
+function normPhone(v) {
+    let d = String(v || '').replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[^0-9]/g, '');
+    if (d.startsWith('886')) d = '0' + d.slice(3).replace(/^0/, '');
+    return d.slice(0, 10);
+}
 function validatePhone(v) {
     if (!v || v.length === 0) return '';
     if (!v.startsWith('09')) return '手機號碼必須以 09 開頭';
