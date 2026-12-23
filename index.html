@@ -1732,7 +1732,7 @@
 
 <!-- Banner：後台「🖼️ 首頁輪播」設定（banners.json），2 張以上自動輪播 -->
 <div class="hs" id="heroSlides">
-    <div class="hs-track" id="hsTrack"><div class="hs-slide"><img src="line_oa_chat_260423_170052.jpg" alt="方王媽媽堅果饅頭"></div></div>
+    <div class="hs-track" id="hsTrack"><div class="hs-slide"><img fetchpriority="high" src="line_oa_chat_260423_170052.jpg" alt="方王媽媽堅果饅頭"></div></div>
     <div class="hs-dots" id="hsDots"></div>
 </div>
 
@@ -1853,7 +1853,7 @@
         </div>
         <div class="co-hero-art" aria-hidden="true">
             <div class="co-tagline">用真材實料<br>做出每天<br>想吃的好味道 ♥</div>
-            <img src="hmjg.jpeg" alt="">
+            <img loading="lazy" decoding="async" src="hmjg.jpeg" alt="">
         </div>
     </div>
 
@@ -1970,7 +1970,7 @@
                     </div>
                     <div class="bk-art" aria-hidden="true">
                         <div class="bk-thanks">感謝您的訂購<br>讓我們繼續做出<br>好吃又安心的饅頭 <span>♥</span></div>
-                        <img src="zp.jpeg" alt="">
+                        <img loading="lazy" decoding="async" src="zp.jpeg" alt="">
                         <div class="bk-bubble">收到款項後<br>我們會盡快<br>為您安排出貨<br>謝謝！<span>♥</span></div>
                     </div>
                 </div>
@@ -1996,7 +1996,7 @@
         </div>
         <div id="payDigitalSection" style="display:none;">
             <div class="qr-box">
-                <img src="pay-qr.jpg" alt="方王媽媽堅果饅頭 TWQR 收款碼" class="qr-img">
+                <img loading="lazy" decoding="async" src="pay-qr.jpg" alt="方王媽媽堅果饅頭 TWQR 收款碼" class="qr-img">
                 <div class="qr-amount">請輸入金額 <strong id="qrAmount">$0</strong></div>
                 <div class="qr-tip">可用全支付、台灣Pay、街口、悠遊付等支援 TWQR 的 App 掃描</div>
                 <div class="qr-tip">📱 用手機看這頁：長按圖片存到相簿，再從 App 的「掃描相簿圖片」付款</div>
@@ -2199,7 +2199,7 @@ function renderProducts() {
         return `
         <div class="product-card">
             <div class="img-wrapper-hover">
-                <img class="prod-img" src="${p.img}" alt="${p.name}"
+                <img class="prod-img" loading="lazy" decoding="async" src="${p.img}" alt="${p.name}"
                      onerror="this.style.visibility='hidden';this.parentElement.querySelector('.prod-img-placeholder').style.display='flex';this.onerror=null;">
                 <div class="prod-img-placeholder" style="display:none;width:100%;height:200px;background:var(--cream-dark);align-items:center;justify-content:center;font-size:2.5rem;">🥐</div>
                 <div class="desc-overlay">${p.desc}</div>
@@ -2551,7 +2551,7 @@ function shopCard(p) {
         `<button class="shop-variant ${n === v ? 'active' : ''}" onclick="pickVariant('${p.id}',${n})">${p[`variant${n}_name`]}</button>`).join('');
     return `
     <div class="shop-card">
-        <div class="shop-img">${rank ? `<div class="hot-badge">熱銷 <em>No.${rank}</em></div>` : ''}<img src="${p.img}" alt="${p.name}" onclick="openDetail('${p.id}')"></div>
+        <div class="shop-img">${rank ? `<div class="hot-badge">熱銷 <em>No.${rank}</em></div>` : ''}<img loading="lazy" decoding="async" src="${p.img}" alt="${p.name}" onclick="openDetail('${p.id}')"></div>
         <div class="shop-body">
             <div class="shop-name" onclick="openDetail('${p.id}')">${p.name}</div>
             <div class="shop-desc">${p.desc || ''}</div>
@@ -2595,7 +2595,7 @@ function renderDrawer() {
     document.getElementById('drawerCount').textContent = sel.length ? `（${sel.length} 項）` : '';
     document.getElementById('drawerList').innerHTML = sel.length ? sel.map(p => {
         const v = p.v, price = linePrice(p);
-        return `<div class="d-item"><img src="${p.img}" alt="${p.name}">
+        return `<div class="d-item"><img loading="lazy" decoding="async" src="${p.img}" alt="${p.name}">
             <div><div class="d-name">${p.name}</div><div class="d-spec">規格：${p['variant' + v + '_name'] || '標準'}</div>${p.flavorText ? `<div class="d-flavor">口味：${p.flavorText}</div>` : ''}<div class="d-unit">NT$ ${price.toLocaleString()} / ${unitOf(p, v)}</div></div>
             <div class="d-right"><b>NT$ ${(price * qty[p.id]).toLocaleString()}</b>
                 <div class="stepper"><button onclick="drawerQty('${p.id}',-1)">−</button><span>${qty[p.id]}</span><button onclick="drawerQty('${p.id}',1)">＋</button></div>
@@ -2836,7 +2836,7 @@ function renderDetail() {
         </section>` : ''}
         ${others.length ? `
         <div class="pd-title"><h2>${pdIsBread(p) ? '看看其他口味' : '看看其他商品'}</h2></div>
-        <section class="pd-more">${others.map(o => `<a onclick="openDetail('${o.id}')"><img src="${pdEsc(o.img)}" alt="${pdEsc(o.name)}"><div><span>${pdEsc(o.name)}</span><em>$${Number(resolvePrice(o.variant1_price, o.variant1_price)).toLocaleString()}</em></div></a>`).join('')}</section>` : ''}
+        <section class="pd-more">${others.map(o => `<a onclick="openDetail('${o.id}')"><img loading="lazy" decoding="async" src="${pdEsc(o.img)}" alt="${pdEsc(o.name)}"><div><span>${pdEsc(o.name)}</span><em>$${Number(resolvePrice(o.variant1_price, o.variant1_price)).toLocaleString()}</em></div></a>`).join('')}</section>` : ''}
     </div>`;
 }
 function openDetail(id, push = true) {
